@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Probe · AI 前沿技术聚合</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>🛰️ Star Probe</h1>
+      <p class="tagline">每天凌晨抓取 · AI 博客 / 论文 / 视频 / GitHub 项目</p>
+      <div class="meta">
+        <span id="updated-at">加载中…</span>
+        <span class="dot">·</span>
+        <span id="total-count">0 条</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filter-bar">
+    <div class="container">
+      <button class="chip active" data-type="all">全部</button>
+      <button class="chip" data-type="blog">📝 博客</button>
+      <button class="chip" data-type="paper">📄 论文</button>
+      <button class="chip" data-type="repo">⭐ GitHub</button>
+      <button class="chip" data-type="video">🎬 视频</button>
+      <input id="search" type="search" placeholder="搜索标题 / 摘要…" />
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="feed" class="feed"></section>
+    <section id="empty" class="empty hidden">
+      <p>暂无数据。请先运行 <code>bash scripts/run.sh</code> 生成 <code>data/feed.json</code>。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>
+        Static page · data lives in <code>data/feed.json</code> ·
+        <a href="https://github.com/" target="_blank" rel="noopener">source</a>
+      </small>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

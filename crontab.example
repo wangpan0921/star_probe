@@ -1,0 +1,30 @@
+# Star Probe — sample crontab line.
+# Install with `crontab -e` and paste one of the lines below.
+
+# Run every day at 01:00 local time.
+0 1 * * * /media/wangpan/hdd1/0-me/star_probe/scripts/run.sh >> /media/wangpan/hdd1/0-me/star_probe/data/cron.log 2>&1
+
+# Or twice a day (00:30 and 12:30):
+# 30 0,12 * * * /media/wangpan/hdd1/0-me/star_probe/scripts/run.sh >> /media/wangpan/hdd1/0-me/star_probe/data/cron.log 2>&1
+
+
+# --- systemd timer alternative (run as user) ---
+# Save the two files below to ~/.config/systemd/user/ and run:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now star-probe.timer
+#
+# ~/.config/systemd/user/star-probe.service
+# [Unit]
+# Description=Star Probe — fetch AI feeds
+# [Service]
+# Type=oneshot
+# ExecStart=/media/wangpan/hdd1/0-me/star_probe/scripts/run.sh
+#
+# ~/.config/systemd/user/star-probe.timer
+# [Unit]
+# Description=Run Star Probe daily at 01:00
+# [Timer]
+# OnCalendar=*-*-* 01:00:00
+# Persistent=true
+# [Install]
+# WantedBy=timers.target
